@@ -1,0 +1,355 @@
+/* Basic layout */
+body {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  background-color: #f0f8ff;
+  cursor: none;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+}
+.montserrat-bold {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+/* Reserve space for Continue button */
+#choices-game button.checkbox-continue {
+  margin-top: 20px;
+  visibility: hidden; /* keep space reserved */
+}
+.continue-btn {
+  display: block;
+  margin: 20px auto 0;
+}
+#game {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  background-image: url('screenbackground.png');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* FIXED CONTAINER: Added white background !important to stop it from disappearing */
+#game-container {
+  width: 960px;
+  height: 540px;
+  background-color: #ffffff !important; 
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 24px;
+  position: relative;
+  overflow: hidden;
+  z-index: 5;
+}
+#game-title {
+  position: absolute;          /* allows overlapping the container */
+  top: -20px;                  /* adjust how much it overlaps the container */
+  left: 50%;                   /* horizontal center */
+  transform: translateX(-50%); /* perfectly center it */
+  width: 1000px;                /* adjust size as needed */
+  z-index: 10;                 /* above container but below popups */
+  pointer-events: none;        /* so it doesn’t block clicks */
+}
+#start-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  position: relative; /* needed for any overlays inside */
+}
+
+
+/* FIXED SCREEN: Ensures all screens (Start, Camera, Game) are centered columns */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* 🔴 NOT center */
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  padding-top: 20px;
+  box-sizing: border-box;
+}
+
+/* Checkbox vertical layout */
+.checkbox-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Individual checkbox row */
+.checkbox-item {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Reserve space for Continue button */
+.checkbox-continue {
+  align-self: center;
+  margin-top: 25px;
+  visibility: hidden; /* keeps space */
+}
+
+/* ADDED: Ensures buttons stay in the center */
+#choices-game {
+  display: flex;
+  flex-direction: column;   /* 🔥 */
+  align-items: center;
+  width: 100%;
+}
+
+/* Buttons */
+#choices button, #choices-game button, #snap-btn {
+  padding: 12px 20px;
+  margin: 10px;
+  background-color: #ffb8b8;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: transform 0.2s, background-color 0.2s;
+}
+#game-container button:hover {
+  background-color: #ff8496;
+  transform: scale(1.05);
+}
+
+
+/* Checkboxes container */
+#choices-game label {
+  display: flex;
+  align-items: center;
+  margin: 10px 0; /* spacing between checkboxes */
+  font-size: 18px;
+}
+/* Make checkboxes bigger */
+.checkbox-item input[type="checkbox"] {
+  width: 24px;   /* default is usually 16px */
+  height: 24px;  /* default is usually 16px */
+  cursor: pointer;
+}
+
+
+/* Bouncing Cats Setup */
+.bouncing-cat {
+  position: absolute;
+  bottom: 40px;
+  width: 400px;
+  z-index: 10;
+  pointer-events: none;
+  animation: bounceTogether 2s ease-in-out infinite;
+}
+
+#left-cat { left: 20px; }
+#right-cat { right: 20px; }
+
+@keyframes bounceTogether {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-25px); }
+}
+
+#scene-content {
+  padding-top: 60px; /* space for profile header */
+  box-sizing: border-box;
+  text-align: center;
+}
+
+
+#cat-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 50px;
+  height: 50px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+#camera-wrapper {
+  width: 300px;
+  height: 300px;
+  margin: 10px auto;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#webcam {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+#filter-guide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+#player-profile-header {
+  position: absolute;
+  height: 50px;
+  top: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 5px 12px;
+  border-radius: 50px;
+  border: 2px solid #ffb8b8;
+  z-index: 20; /* Ensure it stays above video */
+}
+
+#player-icon {
+  width: 45px;           /* fixed square size */
+  height: 45px;
+  border-radius: 50%;    /* circular */
+  object-fit: contain;   /* preserves aspect ratio, no squish */
+  display: block;        /* avoids inline spacing issues */
+  background: #eee;
+  overflow: hidden;      /* ensures nothing leaks outside circle */
+}
+
+
+
+#display-player-name {
+  font-weight: bold;
+  color: #ff8496;
+  font-size: 14px;
+}
+
+#player-name-input {
+  padding: 10px;
+  border: 2px solid #ffb8b8;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  width: 200px;
+  text-align: center;
+}
+
+#scene-image, #scene-image-game {
+  display: block;
+  max-width: 100%;
+  max-height: 250px;
+  margin: 0 auto 20px auto; 
+  border-radius: 8px;
+}
+
+#scene-text, #scene-text-game {
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#scene-video {
+  max-width: 100%;
+  max-height: 300px;
+  margin-bottom: 20px;
+  display: none;
+}
+
+#feedback-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+#feedback-popup.hidden { display: none; }
+
+.popup-content {
+  background: white;
+  padding: 20px 24px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 300px;
+}
+
+#continue-btn { margin-top: 12px; }
+
+/* Match Game Styles */
+.match-box {
+  background-color: #ffb6c1;
+  border-radius: 12px;
+  width: 250px;       /* same width for all */
+  height: 60px;       /* same height for all */
+  padding: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+  text-align: center;
+  font-weight: bold;
+  display: flex;
+  align-items: center;  /* vertically center text */
+  justify-content: center;
+  box-sizing: border-box;
+  word-wrap: break-word; /* wrap text instead of expanding box */
+}
+
+
+.match-box.selected { outline: 3px solid #ff69b4; }
+
+.match-container {
+  display: flex;
+  gap: 50px;
+  padding: 20px;
+}
+/* SVG line layer for matching game */
+#match-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.match-line {
+  stroke: #ff69b4;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.match-container, .match-box {
+  user-select: none;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

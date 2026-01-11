@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Type of Cat Are You Online?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"> 
+    <div id="game">
+    <img id="game-title" src="title.png" alt="Game Title">
+
+    <div id="game-container">
+    <div id="start-screen" class="screen">
+        <img id="scene-image" src="start-page.png" alt="Scene image">
+        <p id="scene-text">Find out what cat you are online! 🐱</p>
+        <div id="choices"></div>
+    </div>
+
+    <div id="camera-screen" class="screen" style="display:none;">
+        <h3>Set up your Player Profile</h3>
+        <input type="text" id="player-name-input" placeholder="Enter your cat name...">
+        <div id="camera-wrapper">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="photo-canvas" width="300" height="300" style="display:none;"></canvas>
+            <img src="cat-filter-overlay.png" id="filter-guide">
+        </div>
+        <button id="snap-btn">Meow! (Create Profile)</button>
+    </div>
+
+    <div id="scene-content" class="screen" style="display:none;">
+        <div id="player-profile-header">
+            <img id="player-icon" src="" alt="icon">
+            <span id="display-player-name"></span>
+            <svg id="match-lines"></svg>
+        </div>
+        
+        <video id="scene-video" muted loop playsinline></video>
+        <img id="scene-image-game" src="" alt="Scene image">
+        <p id="scene-text-game"></p>
+        <div id="choices-game"></div>
+    </div>
+</div>
+</div>
+
+    <img src="pinkcat.png" class="bouncing-cat" id="left-cat" alt="Pink Cat">
+    <img src="bluecat.png" class="bouncing-cat" id="right-cat" alt="Blue Cat">
+  </div>
+
+  <div id="feedback-popup" class="hidden">
+    <div class="popup-content">
+      <p id="feedback-text"></p>
+      <button id="continue-btn">Continue</button>
+    </div>
+  </div>
+
+  <img id="cat-cursor" src="cat-paw.png" alt="cat cursor" />
+
+  <script src="script.js"></script>
+</body>
+</html>
